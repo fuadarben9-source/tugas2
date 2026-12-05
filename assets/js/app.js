@@ -611,19 +611,35 @@
   }
 
   function highlight(value, tokens) {
-    const text = escapeHtml(value);
-    if (!tokens.length || !value) return text;
+    const source = String(value ?? "");
+    if (!source) return "";
+    if (!tokens.length) return escapeHtml(source);
+
     const unique = Array.from(new Set(tokens.filter((token) => token.length > 0)));
-    if (!unique.length) return text;
+    if (!unique.length) return escapeHtml(source);
+
     const pattern = unique
       .sort((a, b) => b.length - a.length)
       .map(escapeRegExp)
       .join("|");
+
+    let regex;
     try {
-      return text.replace(new RegExp(`(${pattern})`, "gi"), "<mark>$1</mark>");
+      regex = new RegExp(`(${pattern})`, "gi");
     } catch {
-      return text;
+      return escapeHtml(source);
     }
+
+    let result = "";
+    let lastIndex = 0;
+    for (const match of source.matchAll(regex)) {
+      const index = match.index ?? 0;
+      result += escapeHtml(source.slice(lastIndex, index));
+      result += `<mark>${escapeHtml(match[0])}</mark>`;
+      lastIndex = index + match[0].length;
+    }
+    result += escapeHtml(source.slice(lastIndex));
+    return result;
   }
 
   /* ----------------------------- Render ----------------------------- */
