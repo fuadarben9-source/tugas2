@@ -7,6 +7,15 @@
 
   const config = window.HAJI_CONFIG || {};
   const fallbackData = Array.isArray(window.JAMAAH_FALLBACK_DATA) ? window.JAMAAH_FALLBACK_DATA : [];
+  const i18n = window.HAJI_I18N || null;
+
+  function t(key, params) {
+    return i18n ? i18n.t(key, params) : key;
+  }
+
+  function locale() {
+    return i18n ? i18n.getLocale() : "id-ID";
+  }
 
   const STORAGE = {
     sheet: "haji.sheetUrl",
@@ -137,14 +146,19 @@
   function formatNumber(value) {
     const number = Number(value);
     if (!Number.isFinite(number)) return "—";
-    return new Intl.NumberFormat("id-ID").format(number);
+    try {
+      return new Intl.NumberFormat(locale()).format(number);
+    } catch {
+      return new Intl.NumberFormat("id-ID").format(number);
+    }
   }
 
   function formatDate(value) {
     const date = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(date.getTime())) return "—";
+    const currentLocale = locale();
     try {
-      return new Intl.DateTimeFormat("id-ID", {
+      return new Intl.DateTimeFormat(currentLocale, {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -152,7 +166,7 @@
         minute: "2-digit",
       }).format(date);
     } catch {
-      return date.toLocaleString("id-ID");
+      return date.toLocaleString(currentLocale);
     }
   }
 
@@ -214,14 +228,14 @@
 
   function statusLabel(status) {
     const value = clean(status);
-    if (!value) return "Terdaftar";
+    if (!value) return t("status.registered");
     return value;
   }
 
   function genderLabel(value) {
     const normalized = normalize(value);
-    if (normalized === "l" || normalized.startsWith("laki")) return "Laki-laki";
-    if (normalized === "p" || normalized.startsWith("perempuan")) return "Perempuan";
+    if (normalized === "l" || normalized.startsWith("laki")) return t("gender.male");
+    if (normalized === "p" || normalized.startsWith("perempuan")) return t("gender.female");
     return clean(value) || "—";
   }
 
@@ -326,21 +340,21 @@
 
   // Urutan kolom saat data diunduh menjadi CSV.
   const EXPORT_COLUMNS = [
-    ["no", "No"],
-    ["nama", "Nama"],
-    ["kode_porsi", "Kode Porsi"],
-    ["nik", "NIK"],
-    ["jenis_kelamin", "Jenis Kelamin"],
-    ["usia", "Usia"],
-    ["alamat", "Alamat"],
-    ["kecamatan", "Kecamatan"],
-    ["daerah", "Daerah"],
-    ["negara", "Negara"],
-    ["tahun_berangkat", "Tahun Berangkat"],
-    ["status", "Status"],
-    ["kloter", "Kloter"],
-    ["embarkasi", "Embarkasi"],
-    ["keterangan", "Keterangan"],
+    ["no", "export.no"],
+    ["nama", "export.name"],
+    ["kode_porsi", "export.code"],
+    ["nik", "export.nik"],
+    ["jenis_kelamin", "export.gender"],
+    ["usia", "export.age"],
+    ["alamat", "export.address"],
+    ["kecamatan", "export.district"],
+    ["daerah", "export.region"],
+    ["negara", "export.country"],
+    ["tahun_berangkat", "export.year"],
+    ["status", "export.status"],
+    ["kloter", "export.cluster"],
+    ["embarkasi", "export.embarkation"],
+    ["keterangan", "export.notes"],
   ];
 
   function detectHeader(rows) {
@@ -407,11 +421,11 @@
 
   function recordsFromCsv(text) {
     const rows = parseCsv(text);
-    if (rows.length < 2) throw new Error("Isi Spreadsheet masih kosong atau tidak memiliki baris data.");
+    if (rows.length < 2) throw new Error(t("error.emptySheet"));
 
     const header = detectHeader(rows);
     if (header.index === -1 || header.map.nama === undefined) {
-      throw new Error("Kolom nama tidak ditemukan. Pastikan baris pertama berisi nama kolom, misalnya: nama, kode_porsi, alamat.");
+      throw new Error(t("error.noNameColumn"));
     }
 
     const records = [];
@@ -429,7 +443,7 @@
     }
 
     if (!records.length) {
-      throw new Error("Tidak ada data jamaah yang bisa dibaca dari Spreadsheet.");
+      throw new Error(t("error.noRecords"));
     }
 
     records.sort(compareRecords);
@@ -449,7 +463,7 @@
   }
 
   function recordsToCsv(records) {
-    const header = EXPORT_COLUMNS.map(([, label]) => csvCell(label)).join(",");
+    const header = EXPORT_COLUMNS.map(([, key]) => csvCell(t(key))).join(",");
     const lines = records.map((person, index) =>
       EXPORT_COLUMNS.map(([field]) => {
         if (field === "no") return csvCell(person.no ?? index + 1);
@@ -467,13 +481,13 @@
 
   function downloadData() {
     if (!state.all.length) {
-      showToast("Belum ada data yang bisa diunduh.");
+      showToast(t("download.empty"));
       return;
     }
 
     const records = recordsForDownload();
     if (!records.length) {
-      showToast("Tidak ada data yang cocok untuk diunduh.");
+      showToast(t("download.none"));
       return;
     }
 
@@ -489,19 +503,19 @@
     ].join("-");
     const link = document.createElement("a");
     link.href = url;
-    link.download = `data-jamaah-haji-blitar-${stamp}.csv`;
+    link.download = `${t("download.filename")}-${stamp}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-    showToast(`${formatNumber(records.length)} data diunduh. Buka file dengan Google Sheets atau Excel.`);
+    showToast(t("download.success", { count: formatNumber(records.length) }));
   }
 
   function compareRecords(a, b) {
     const yearA = Number(a.tahun_berangkat) || 9999;
     const yearB = Number(b.tahun_berangkat) || 9999;
     if (yearA !== yearB) return yearA - yearB;
-    return a.nama.localeCompare(b.nama, "id", { sensitivity: "base" });
+    return a.nama.localeCompare(b.nama, locale(), { sensitivity: "base" });
   }
 
   function normalizeSheetUrl(rawValue) {
@@ -556,16 +570,16 @@
         signal: controller.signal,
       });
       if (!response.ok) {
-        throw new Error(`Server mengembalikan kode ${response.status}.`);
+        throw new Error(t("error.server", { code: response.status }));
       }
       const text = await response.text();
       if (/^\s*</.test(text)) {
-        throw new Error("Tautan tidak mengembalikan data CSV. Pastikan Spreadsheet dapat diakses publik.");
+        throw new Error(t("error.notCsv"));
       }
       return text;
     } catch (error) {
       if (error && error.name === "AbortError") {
-        throw new Error("Waktu memuat data habis. Periksa koneksi internet.");
+        throw new Error(t("error.timeout"));
       }
       throw error;
     } finally {
@@ -588,7 +602,7 @@
     if (rawSheet) {
       const url = normalizeSheetUrl(rawSheet);
       if (!url) {
-        loadError = new Error("Link Spreadsheet tidak dikenali. Gunakan link Google Spreadsheet atau link CSV yang sudah dipublikasikan.");
+        loadError = new Error(t("error.sheetLink"));
       } else {
         try {
           const text = await fetchText(url);
@@ -597,7 +611,7 @@
           source = "sheet";
           usedUrl = url;
         } catch (error) {
-          loadError = error instanceof Error ? error : new Error("Spreadsheet gagal dimuat.");
+          loadError = error instanceof Error ? error : new Error(t("error.spreadsheetLoad"));
         }
       }
     }
@@ -626,7 +640,7 @@
     }
 
     if (!records.length) {
-      const error = new Error("Belum ada data yang dapat ditampilkan.");
+      const error = new Error(t("error.noData"));
       renderFatal(error);
       return { ok: false, error, source: "empty", count: 0 };
     }
@@ -749,22 +763,22 @@
     els.statTotal.textContent = formatNumber(total);
 
     const notes = [];
-    if (berangkat) notes.push(`${formatNumber(berangkat)} berangkat`);
-    if (menunggu) notes.push(`${formatNumber(menunggu)} menunggu`);
-    if (tunda) notes.push(`${formatNumber(tunda)} tunda`);
-    els.statTotalNote.textContent = notes.join(" · ") || "Data jamaah";
+    if (berangkat) notes.push(t("stats.note.berangkat", { count: formatNumber(berangkat) }));
+    if (menunggu) notes.push(t("stats.note.menunggu", { count: formatNumber(menunggu) }));
+    if (tunda) notes.push(t("stats.note.tunda", { count: formatNumber(tunda) }));
+    els.statTotalNote.textContent = notes.join(" · ") || t("stats.note.data");
 
     els.statDistricts.textContent = formatNumber(districts);
     els.statDistrictsNote.textContent = total
-      ? `Dari ${formatNumber(total)} data jamaah`
-      : "Tersebar di Kabupaten Blitar";
+      ? t("stats.districts.note", { count: formatNumber(total) })
+      : t("stats.districtsNote");
 
     if (years.length) {
       els.statYears.textContent = years.length === 1 ? String(years[0]) : `${years[0]}–${years[years.length - 1]}`;
-      els.statYearsNote.textContent = `${formatNumber(years.length)} tahun data`;
+      els.statYearsNote.textContent = t("stats.years.note", { count: formatNumber(years.length) });
     } else {
       els.statYears.textContent = "—";
-      els.statYearsNote.textContent = "Tahun belum tersedia";
+      els.statYearsNote.textContent = t("stats.years.none");
     }
 
     renderVisits();
@@ -773,16 +787,16 @@
   function renderVisits() {
     if (state.visitorCount === null) {
       els.statVisits.textContent = "—";
-      els.statVisitsNote.textContent = "Menghitung kunjungan";
+      els.statVisitsNote.textContent = t("visits.counting");
       return;
     }
 
     els.statVisits.textContent = formatNumber(state.visitorCount);
     els.statVisitsNote.textContent = state.visitorMode === "online"
-      ? "Penghitung kunjungan online"
+      ? t("visits.online")
       : state.visitorMode === "offline"
-        ? "Penghitung lokal (offline)"
-        : "Angka terakhir tersimpan";
+        ? t("visits.offline")
+        : t("visits.cached");
   }
 
   function renderSource() {
@@ -791,37 +805,44 @@
     const hasError = Boolean(state.loadError);
 
     if (isSheet) {
-      els.sourceText.textContent = "Terhubung ke Google Spreadsheet";
+      els.sourceText.textContent = t("source.connected");
       setDot(els.sourceDot, "live");
     } else if (hasError) {
-      els.sourceText.textContent = "Spreadsheet gagal dimuat — data contoh";
+      els.sourceText.textContent = t("source.error");
       setDot(els.sourceDot, "offline");
     } else {
-      els.sourceText.textContent = "Mode data contoh";
+      els.sourceText.textContent = t("source.sample");
       setDot(els.sourceDot, "");
     }
 
-    const syncText = state.lastSync ? `Diperbarui ${formatDate(state.lastSync)}` : "Belum dimuat";
+    const syncText = state.lastSync
+      ? t("source.updated", { date: formatDate(state.lastSync) })
+      : t("source.notLoaded");
     els.lastSync.textContent = syncText;
 
-    els.footerSourceText.textContent = isSheet ? "Google Spreadsheet" : "Data contoh (fiktif)";
+    els.footerSourceText.textContent = isSheet ? t("source.sheet") : t("source.sampleFiktif");
     setDot(els.footerSourceDot, isSheet ? "live" : hasError ? "offline" : "");
-    els.footerLastSync.textContent = state.lastSync ? `Terakhir dimuat: ${formatDate(state.lastSync)}` : "—";
+    els.footerLastSync.textContent = state.lastSync
+      ? t("source.lastLoaded", { date: formatDate(state.lastSync) })
+      : "—";
 
     els.dataFootnote.textContent = isDemo
-      ? (config.demoNote || "Data contoh hanya untuk demonstrasi. Hubungkan Google Spreadsheet untuk data resmi.")
-      : "Data ditampilkan sesuai sumber Spreadsheet. Jika ada perbedaan, hubungi petugas untuk verifikasi.";
+      ? t("source.footnoteDemo")
+      : t("source.footnoteSheet");
 
-    els.dialogSourceTitle.textContent = isSheet ? "Terhubung ke Google Spreadsheet" : "Data contoh";
-    els.dialogSourceDetail.textContent = `${formatNumber(state.all.length)} data • ${state.lastSync ? formatDate(state.lastSync) : "belum dimuat"}`;
+    els.dialogSourceTitle.textContent = isSheet ? t("source.dialogConnected") : t("source.dialogSample");
+    els.dialogSourceDetail.textContent = t("settings.detail", {
+      count: formatNumber(state.all.length),
+      date: state.lastSync ? formatDate(state.lastSync) : t("source.notLoaded"),
+    });
     setDot(els.dialogSourceDot, isSheet ? "live" : hasError ? "offline" : "");
     els.currentSourceBox.classList.toggle("has-error", hasError);
 
     const showNotice = Boolean(state.loadError) && Boolean(getSavedSheetRaw());
     els.dataNotice.hidden = !showNotice;
     if (showNotice) {
-      els.dataNoticeTitle.textContent = "Spreadsheet belum bisa dimuat.";
-      els.dataNoticeText.textContent = `${state.loadError.message} Sementara ini website menampilkan data contoh. Periksa izin publikasi Spreadsheet atau hubungi admin.`;
+      els.dataNoticeTitle.textContent = t("source.noticeTitle");
+      els.dataNoticeText.textContent = t("source.noticeText", { message: state.loadError.message });
     }
   }
 
@@ -842,36 +863,36 @@
       : [];
 
     const detailItems = [
-      ["Tahun berangkat", person.tahun_berangkat || "—"],
-      ["Kecamatan", person.kecamatan || "—"],
-      ["Usia", person.usia ? `${person.usia} tahun` : "—"],
-      ["Jenis kelamin", genderLabel(person.jenis_kelamin)],
-      ["Kloter", person.kloter || "Belum ditentukan"],
+      [t("card.year"), person.tahun_berangkat || "—"],
+      [t("card.district"), person.kecamatan || "—"],
+      [t("card.age"), person.usia ? t("card.ageUnit", { count: person.usia }) : "—"],
+      [t("card.gender"), genderLabel(person.jenis_kelamin)],
+      [t("card.cluster"), person.kloter || t("card.clusterUnset")],
     ];
-    if (person.daerah) detailItems.push(["Daerah", person.daerah]);
-    if (person.negara) detailItems.push(["Negara", person.negara]);
-    if (person.embarkasi) detailItems.push(["Embarkasi", person.embarkasi]);
+    if (person.daerah) detailItems.push([t("card.region"), person.daerah]);
+    if (person.negara) detailItems.push([t("card.country"), person.negara]);
+    if (person.embarkasi) detailItems.push([t("card.embarkation"), person.embarkasi]);
 
     const detailsHtml = detailItems
       .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`)
       .join("");
 
     const noteHtml = notes.length
-      ? `<div class="note-tags" aria-label="Keterangan">${notes.map((note) => `<span class="note-tag">${escapeHtml(note)}</span>`).join("")}</div>`
+      ? `<div class="note-tags" aria-label="${escapeHtml(t("card.notes"))}">${notes.map((note) => `<span class="note-tag">${escapeHtml(note)}</span>`).join("")}</div>`
       : "";
 
     const nikHtml = person.nik
       ? `<div class="nik-box">
-          <span>NIK</span>
+          <span>${escapeHtml(t("card.nik"))}</span>
           <span class="nik-value" data-nik-value>${escapeHtml(nikMasked)}</span>
-          <button type="button" class="nik-toggle" data-nik-full="${escapeHtml(person.nik)}" data-nik-masked="${escapeHtml(nikMasked)}" aria-expanded="false">Tampilkan</button>
+          <button type="button" class="nik-toggle" data-nik-full="${escapeHtml(person.nik)}" data-nik-masked="${escapeHtml(nikMasked)}" aria-expanded="false">${escapeHtml(t("card.show"))}</button>
         </div>`
       : "";
 
     const copyHtml = kode
-      ? `<button type="button" class="copy-btn" data-copy="${escapeHtml(kode)}" aria-label="Salin nomor porsi ${escapeHtml(kode)}">
+      ? `<button type="button" class="copy-btn" data-copy="${escapeHtml(kode)}" aria-label="${escapeHtml(t("card.copyAria", { code: kode }))}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Salin
+          ${escapeHtml(t("card.copy"))}
         </button>`
       : "";
 
@@ -881,14 +902,14 @@
           <span class="avatar" aria-hidden="true">${escapeHtml(initialSource)}</span>
           <div class="person-title">
             <h3 class="person-name" id="${person.id}-name">${highlight(person.nama, tokens)}</h3>
-            <p class="person-meta">${escapeHtml(person.kecamatan || person.daerah || "Kabupaten Blitar")}${person.tahun_berangkat ? ` · ${escapeHtml(person.tahun_berangkat)}` : ""}</p>
+            <p class="person-meta">${escapeHtml(person.kecamatan || person.daerah || t("card.defaultRegion"))}${person.tahun_berangkat ? ` · ${escapeHtml(person.tahun_berangkat)}` : ""}</p>
           </div>
-          <span class="badge ${badgeClass}">${escapeHtml(statusLabel(person.status) || "Terdaftar")}</span>
+          <span class="badge ${badgeClass}">${escapeHtml(statusLabel(person.status))}</span>
         </div>
 
         <div class="porsi-row">
           <div>
-            <span class="porsi-label">Nomor porsi</span>
+            <span class="porsi-label">${escapeHtml(t("card.code"))}</span>
             <span class="porsi-value">${kode ? highlight(kode, tokens) : "—"}</span>
           </div>
           ${copyHtml}
@@ -896,7 +917,7 @@
 
         <dl class="person-details">${detailsHtml}</dl>
 
-        ${person.alamat ? `<p class="person-address"><strong>Alamat:</strong> ${highlight(person.alamat, tokens)}</p>` : ""}
+        ${person.alamat ? `<p class="person-address"><strong>${escapeHtml(t("card.address"))}</strong> ${highlight(person.alamat, tokens)}</p>` : ""}
 
         <div class="person-extra">
           ${nikHtml}
@@ -920,35 +941,50 @@
     let display = [];
     let summaryHtml = "";
     let plainSummary = "";
-    let heading = "Jelajahi data jamaah";
+    let heading = t("results.title");
     let limited = false;
 
     if (activeQuery) {
-      heading = "Hasil pencarian";
+      heading = t("results.heading.search");
       limited = matches.length > maxResults;
       display = matches.slice(0, maxResults);
       if (matches.length) {
-        summaryHtml = `Ditemukan <strong>${formatNumber(matches.length)}</strong> data untuk “<strong>${escapeHtml(query)}</strong>”.`;
-        plainSummary = `Ditemukan ${formatNumber(matches.length)} data untuk ${query}.`;
+        summaryHtml = t("results.found", {
+          count: formatNumber(matches.length),
+          query: escapeHtml(query),
+        });
+        plainSummary = t("results.foundPlain", {
+          count: formatNumber(matches.length),
+          query,
+        });
         if (limited) {
-          summaryHtml += ` Menampilkan ${formatNumber(display.length)} hasil teratas.`;
-          plainSummary += ` Menampilkan ${formatNumber(display.length)} hasil teratas.`;
+          summaryHtml += t("results.top", { count: formatNumber(display.length) });
+          plainSummary += t("results.top", { count: formatNumber(display.length) });
         }
       } else {
-        summaryHtml = `Tidak ada data yang cocok dengan “<strong>${escapeHtml(query)}</strong>”.`;
-        plainSummary = `Tidak ada data yang cocok dengan ${query}.`;
+        summaryHtml = t("results.none", { query: escapeHtml(query) });
+        plainSummary = t("results.nonePlain", { query });
       }
     } else {
       display = state.showAll ? state.all : state.all.slice(0, defaultVisible);
       if (shortQuery) {
-        summaryHtml = `Ketik minimal <strong>${minChars}</strong> huruf atau angka. Sementara ini ditampilkan ${formatNumber(display.length)} data.`;
-        plainSummary = `Ketik minimal ${minChars} huruf atau angka.`;
+        summaryHtml = t("results.typeMin", {
+          min: minChars,
+          count: formatNumber(display.length),
+        });
+        plainSummary = t("results.typeMinPlain", { min: minChars });
       } else if (state.showAll) {
-        summaryHtml = `Menampilkan semua <strong>${formatNumber(total)}</strong> data.`;
-        plainSummary = `Menampilkan semua ${formatNumber(total)} data.`;
+        summaryHtml = t("results.showingAll", { count: formatNumber(total) });
+        plainSummary = t("results.showingAllPlain", { count: formatNumber(total) });
       } else {
-        summaryHtml = `Menampilkan <strong>${formatNumber(display.length)}</strong> dari <strong>${formatNumber(total)}</strong> data.`;
-        plainSummary = `Menampilkan ${formatNumber(display.length)} dari ${formatNumber(total)} data.`;
+        summaryHtml = t("results.showingOf", {
+          shown: formatNumber(display.length),
+          total: formatNumber(total),
+        });
+        plainSummary = t("results.showingOfPlain", {
+          shown: formatNumber(display.length),
+          total: formatNumber(total),
+        });
       }
     }
 
@@ -966,18 +1002,18 @@
 
     if (!hasResults) {
       if (activeQuery) {
-        els.emptyMessage.textContent = `Tidak ada data yang cocok dengan “${query}”. Coba ketik nama depan saja, periksa ejaan, atau gunakan 10 digit nomor porsi.`;
+        els.emptyMessage.textContent = t("results.emptyQuery", { query });
       } else if (!total) {
-        els.emptyMessage.textContent = "Data belum tersedia. Silakan hubungi petugas untuk informasi lebih lanjut.";
+        els.emptyMessage.textContent = t("results.emptyNoData");
       } else {
-        els.emptyMessage.textContent = "Data tidak dapat ditampilkan saat ini. Silakan muat ulang halaman.";
+        els.emptyMessage.textContent = t("results.emptyReload");
       }
     }
 
     const canShowAll = !query && !shortQuery && !state.showAll && total > defaultVisible;
     els.showAllWrap.hidden = !canShowAll;
     if (canShowAll) {
-      els.showAllBtn.textContent = `Tampilkan semua data (${formatNumber(total)})`;
+      els.showAllBtn.textContent = t("results.showAllCount", { count: formatNumber(total) });
     }
 
     els.clearSearch.hidden = els.input.value.length === 0;
@@ -986,8 +1022,8 @@
       els.downloadData.disabled = total === 0;
       if (els.downloadLabel) {
         els.downloadLabel.textContent = activeQuery
-          ? `Unduh hasil (${formatNumber(matches.length)})`
-          : `Unduh data (${formatNumber(total)})`;
+          ? t("results.downloadResults", { count: formatNumber(matches.length) })
+          : t("results.downloadAll", { count: formatNumber(total) });
       }
     }
   }
@@ -1000,7 +1036,7 @@
 
   function renderLoading() {
     if (els.downloadData) els.downloadData.disabled = true;
-    els.resultsSummary.textContent = "Memuat data…";
+    els.resultsSummary.textContent = t("loading.data");
     els.resultsGrid.hidden = true;
     els.resultsGrid.setAttribute("aria-busy", "true");
     els.loadingState.hidden = false;
@@ -1013,10 +1049,12 @@
     els.loadingState.hidden = true;
     els.resultsGrid.hidden = true;
     els.emptyState.hidden = false;
-    els.resultsTitle.textContent = "Data belum dapat dimuat";
-    els.emptyMessage.textContent = `${error.message || "Data belum dapat dimuat."} Silakan muat ulang halaman atau hubungi petugas.`;
-    els.resultsSummary.textContent = "Data belum dapat dimuat.";
-    els.dataFootnote.textContent = config.demoNote || "";
+    els.resultsTitle.textContent = t("fatal.title");
+    els.emptyMessage.textContent = t("fatal.message", {
+      message: (error && error.message) || t("fatal.summary"),
+    });
+    els.resultsSummary.textContent = t("fatal.summary");
+    els.dataFootnote.textContent = t("source.footnoteDemo");
   }
 
   /* ------------------------- Kontak & preferensi ------------------------- */
@@ -1065,8 +1103,12 @@
     els.fontReset.classList.toggle("is-active", selected === "normal");
 
     if (announce) {
-      const labels = { normal: "normal", large: "besar", xlarge: "sangat besar" };
-      showToast(`Ukuran teks: ${labels[selected]}.`);
+      const labels = {
+        normal: t("textsize.normal"),
+        large: t("textsize.large"),
+        xlarge: t("textsize.xlarge"),
+      };
+      showToast(t("textsize.changed", { size: labels[selected] }));
     }
   }
 
@@ -1075,7 +1117,7 @@
     els.html.dataset.contrast = high ? "high" : "normal";
     safeStorage.set(STORAGE.contrast, high ? "high" : "normal");
     els.contrastToggle.setAttribute("aria-pressed", String(high));
-    if (announce) showToast(high ? "Mode kontras tinggi aktif." : "Mode kontras normal aktif.");
+    if (announce) showToast(high ? t("contrast.high") : t("contrast.normal"));
   }
 
   function initPreferences() {
@@ -1129,7 +1171,7 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       const count = Number(payload.value ?? payload.count);
-      if (!Number.isFinite(count)) throw new Error("Format penghitung tidak dikenali.");
+      if (!Number.isFinite(count)) throw new Error(t("error.counter"));
 
       state.visitorCount = count;
       state.visitorMode = "online";
@@ -1192,7 +1234,7 @@
       const minChars = Number(config.searchMinChars) || 2;
 
       if (value.length > 0 && value.length < minChars) {
-        showToast(`Ketik minimal ${minChars} huruf atau angka.`);
+        showToast(t("search.minChars", { min: minChars }));
         els.input.focus();
         return;
       }
@@ -1268,7 +1310,7 @@
       try {
         const ok = document.execCommand("copy");
         document.body.removeChild(area);
-        ok ? resolve() : reject(new Error("Gagal menyalin."));
+        ok ? resolve() : reject(new Error(t("error.copy")));
       } catch (error) {
         document.body.removeChild(area);
         reject(error);
@@ -1284,13 +1326,13 @@
         try {
           await copyText(code);
           const original = copyButton.innerHTML;
-          copyButton.textContent = "Tersalin";
-          showToast(`Nomor porsi ${code} berhasil disalin.`);
+          copyButton.textContent = t("copy.copied");
+          showToast(t("copy.codeCopied", { code }));
           window.setTimeout(() => {
             copyButton.innerHTML = original;
           }, 1800);
         } catch {
-          showToast("Nomor porsi tidak dapat disalin otomatis. Silakan salin secara manual.");
+          showToast(t("copy.failed"));
         }
         return;
       }
@@ -1303,7 +1345,7 @@
         const expanded = nikButton.getAttribute("aria-expanded") === "true";
         valueElement.textContent = expanded ? nikButton.dataset.nikMasked : nikButton.dataset.nikFull;
         nikButton.setAttribute("aria-expanded", String(!expanded));
-        nikButton.textContent = expanded ? "Tampilkan" : "Sembunyikan";
+        nikButton.textContent = expanded ? t("card.show") : t("card.hide");
       }
     });
   }
@@ -1319,8 +1361,11 @@
     els.sheetUrlInput.value = getSavedSheetRaw();
     els.settingsStatus.textContent = "";
     els.settingsStatus.className = "settings-status";
-    els.dialogSourceTitle.textContent = state.source === "sheet" ? "Terhubung ke Google Spreadsheet" : "Data contoh";
-    els.dialogSourceDetail.textContent = `${formatNumber(state.all.length)} data • ${state.lastSync ? formatDate(state.lastSync) : "belum dimuat"}`;
+    els.dialogSourceTitle.textContent = state.source === "sheet" ? t("source.dialogConnected") : t("source.dialogSample");
+    els.dialogSourceDetail.textContent = t("settings.detail", {
+      count: formatNumber(state.all.length),
+      date: state.lastSync ? formatDate(state.lastSync) : t("source.notLoaded"),
+    });
     setDot(els.dialogSourceDot, state.source === "sheet" ? "live" : state.loadError ? "offline" : "");
   }
 
@@ -1355,7 +1400,7 @@
     state.busy = busy;
     els.connectSheet.disabled = busy;
     els.resetSheet.disabled = busy;
-    els.connectSheet.textContent = busy ? "Memuat data…" : "Hubungkan & muat data";
+    els.connectSheet.textContent = busy ? t("settings.busy") : t("settings.connect");
   }
 
   async function handleConnectSheet() {
@@ -1363,14 +1408,14 @@
     const raw = els.sheetUrlInput.value.trim();
 
     if (!raw) {
-      setSettingsStatus("Tempel link Spreadsheet terlebih dahulu.", "error");
+      setSettingsStatus(t("settings.pasteFirst"), "error");
       els.sheetUrlInput.focus();
       return;
     }
 
     const normalized = normalizeSheetUrl(raw);
     if (!normalized) {
-      setSettingsStatus("Link tidak dikenali. Gunakan link Google Spreadsheet, link publikasi CSV, atau ID Spreadsheet.", "error");
+      setSettingsStatus(t("settings.invalidLink"), "error");
       els.sheetUrlInput.focus();
       return;
     }
@@ -1378,20 +1423,22 @@
     safeStorage.set(STORAGE.sheet, raw);
     safeStorage.remove("haji.forceSample");
     setSettingsBusy(true);
-    setSettingsStatus("Menghubungkan dan memuat data…");
+    setSettingsStatus(t("settings.connecting"));
 
     const result = await loadData();
     setSettingsBusy(false);
 
     if (result.ok) {
       fillSettings();
-      setSettingsStatus(`Berhasil terhubung. ${formatNumber(result.count)} data berhasil dimuat.`, "success");
-      showToast("Data Spreadsheet berhasil dimuat.");
+      setSettingsStatus(t("settings.connected", { count: formatNumber(result.count) }), "success");
+      showToast(t("settings.toastConnected"));
       window.setTimeout(closeSettings, 1000);
       scrollToResults();
     } else {
       setSettingsStatus(
-        `Gagal memuat Spreadsheet. ${result.error ? result.error.message : "Periksa kembali link dan izin publikasi."} Data contoh tetap ditampilkan.`,
+        t("settings.failed", {
+          message: result.error ? result.error.message : t("error.genericLoad"),
+        }),
         "error"
       );
     }
@@ -1403,11 +1450,11 @@
     safeStorage.set("haji.forceSample", "1");
     els.sheetUrlInput.value = "";
     setSettingsBusy(true);
-    setSettingsStatus("Mengembalikan ke data contoh…");
+    setSettingsStatus(t("settings.resetting"));
     const result = await loadData();
     setSettingsBusy(false);
-    setSettingsStatus(`Data contoh dimuat (${formatNumber(result.count)} data).`, "success");
-    showToast("Website kembali menggunakan data contoh.");
+    setSettingsStatus(t("settings.sampleLoaded", { count: formatNumber(result.count) }), "success");
+    showToast(t("settings.toastSample"));
     window.setTimeout(closeSettings, 900);
   }
 
@@ -1434,10 +1481,10 @@
       if (state.busy) return;
       state.busy = true;
       els.retryData.disabled = true;
-      els.retryData.textContent = "Memuat…";
+      els.retryData.textContent = t("settings.retryBusy");
       await loadData();
       els.retryData.disabled = false;
-      els.retryData.textContent = "Coba lagi";
+      els.retryData.textContent = t("settings.retry");
       state.busy = false;
     });
   }
@@ -1463,7 +1510,10 @@
     }
 
     if (els.input && !els.input.value) {
-      els.input.placeholder = `Contoh: ${firstName} atau ${first.kode_porsi || "1093413261"}`;
+      els.input.placeholder = t("search.placeholderExample", {
+        name: firstName,
+        code: first.kode_porsi || "1093413261",
+      });
     }
   }
 
@@ -1476,8 +1526,34 @@
     els.clearSearch.hidden = false;
   }
 
+  function refreshForLanguage() {
+    if (state.all.length) {
+      initChips();
+      renderAll();
+    } else {
+      renderLoading();
+    }
+  }
+
+  function initLanguage() {
+    if (!i18n) return;
+
+    i18n.applyLanguage(i18n.detectLanguage(), { persist: false });
+
+    const select = document.getElementById("languageSelect");
+    if (select) {
+      select.value = i18n.getLanguage();
+      select.addEventListener("change", () => {
+        i18n.applyLanguage(select.value);
+      });
+    }
+
+    document.addEventListener("haji:languagechange", refreshForLanguage);
+  }
+
   async function init() {
     cacheElements();
+    initLanguage();
     initContacts();
     initPreferences();
     initSearch();
@@ -1501,7 +1577,7 @@
         renderResults();
       }
     } catch (error) {
-      renderFatal(error instanceof Error ? error : new Error("Terjadi kesalahan saat memuat data."));
+      renderFatal(error instanceof Error ? error : new Error(t("error.genericLoad")));
     }
   }
 

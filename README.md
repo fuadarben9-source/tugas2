@@ -14,8 +14,15 @@ Alamat website: <https://fuadarben9-source.github.io/tugas2/>
 - NIK ditampilkan dalam bentuk tersamarkan; tombol **Tampilkan** membuka NIK lengkap.
 - Statistik jumlah data, status keberangkatan, kecamatan, rentang tahun, dan **penghitung kunjungan**.
 - Kontrol **ukuran teks** (normal, besar, sangat besar) dan **mode kontras tinggi**.
+- **Lima bahasa antarmuka**: Indonesia, Inggris, Jawa, Arab (tulisan kanan-ke-kiri), dan Mandarin. Pilihan bahasa tersimpan di browser dan ikut menentukan format angka, tanggal, judul halaman, serta judul kolom file CSV.
 - Tampilan responsif untuk ponsel, tablet, dan komputer.
 - Dapat dipasang di GitHub Pages tanpa proses build.
+
+## Bahasa antarmuka
+
+Pilihan bahasa ada di pojok kanan atas halaman (menu **Bahasa**). Bahasa awal adalah **Indonesia**; pilihan pengunjung disimpan di `localStorage` (`haji.language`) sehingga tetap berlaku saat halaman dibuka kembali. Bahasa Arab otomatis mengubah arah halaman menjadi kanan-ke-kiri (RTL).
+
+Teks terjemahan disimpan di `assets/js/i18n.js` sebagai objek `window.HAJI_I18N`. Setiap teks statis di `index.html` ditandai atribut `data-i18n`, `data-i18n-html`, atau `data-i18n-attr`, sedangkan teks dinamis di `app.js` memakai fungsi `t("kunci")`. Untuk menambah atau memperbaiki terjemahan, cukup ubah kamus pada berkas tersebut — tidak perlu menyentuh logika pencarian.
 
 ## Data contoh
 
@@ -95,7 +102,7 @@ Setelah Spreadsheet diubah, pengunjung cukup memuat ulang halaman. Data diambil 
 Website ini bersifat **baca saja**: data diambil dari Google Spreadsheet dan tidak mengubah isi Spreadsheet. Untuk menyimpan data yang sedang tampil sebagai Spreadsheet:
 
 1. Klik tombol **Unduh data** di atas daftar hasil. Jika sedang mencari, tombol berubah menjadi **Unduh hasil** dan hanya mengunduh data yang cocok.
-2. File `data-jamaah-haji-blitar-TANGGAL.csv` akan terunduh.
+2. File CSV akan terunduh dengan nama sesuai bahasa aktif, misalnya `data-jamaah-haji-blitar-TANGGAL.csv` (Indonesia) atau `blitar-hajj-pilgrim-data-TANGGAL.csv` (Inggris). Judul kolom juga mengikuti bahasa yang dipilih.
 3. Buka [Google Sheets](https://sheets.google.com), pilih **File → Impor → Unggah**, lalu pilih file CSV tersebut.
 4. Atau buka file CSV dengan Excel, lalu simpan sebagai `.xlsx`.
 
@@ -123,6 +130,7 @@ Buka `http://127.0.0.1:8765/` di browser. Membuka `index.html` langsung lewat kl
 │  ├─ img/favicon.svg          Ikon website
 │  └─ js/
 │     ├─ config.js             Kontak, tautan Spreadsheet, penghitung
+│     ├─ i18n.js               Kamus lima bahasa dan pengatur arah/RTL
 │     ├─ app.js                Pencarian, pembacaan CSV, pengaturan
 │     └─ fallback-data.js      Data cadangan (fiktif)
 ├─ data/jamaah.csv             Data contoh (fiktif)
