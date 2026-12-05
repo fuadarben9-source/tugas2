@@ -43,6 +43,8 @@
     els.searchButton = $("#searchButton");
     els.clearSearch = $("#clearSearch");
     els.resetSearch = $("#resetSearch");
+    els.downloadData = $("#downloadData");
+    els.downloadLabel = $("#downloadLabel");
     els.emptyReset = $("#emptyReset");
     els.chips = $$(".chip");
     els.resultsTitle = $("#resultsTitle");
@@ -202,6 +204,8 @@
 
   function statusKind(status) {
     const value = normalize(status);
+    if (value.includes("lunas") || value.includes("sudah bayar")) return "lunas";
+    if (value.includes("cadangan")) return "cadangan";
     if (value.includes("berangkat") || value.includes("sudah")) return "berangkat";
     if (value.includes("tunda") || value.includes("batal")) return "tunda";
     if (value.includes("menunggu") || value.includes("belum")) return "menunggu";
@@ -305,18 +309,39 @@
   const FIELD_ALIASES = {
     no: ["no", "nomor", "nomorurut", "nourut", "no urut"],
     nama: ["nama", "namajamaah", "namalengkap", "namacjh", "nama jamaah", "nama lengkap"],
-    kode_porsi: ["kode", "kodeporsi", "nomorporsi", "noporsi", "porsi", "nomor porsi", "kode porsi"],
+    kode_porsi: ["kode", "kodeporsi", "nomorporsi", "noporsi", "porsi", "nomor porsi", "kode porsi", "idcontoh", "idcontoh jamaah", "id", "idjamaah", "nomorid"],
     nik: ["nik", "nomorindukkependudukan", "nomorinduk", "nomor nik"],
     jenis_kelamin: ["jeniskelamin", "jk", "gender", "kelamin", "jenis kelamin"],
     usia: ["usia", "umur", "age"],
     alamat: ["alamat", "alamatlengkap", "domisili", "alamat lengkap"],
     kecamatan: ["kecamatan", "kec", "kecamatanasal", "kecamatan asal"],
-    tahun_berangkat: ["tahun", "tahunberangkat", "tahunkerangkatan", "tahunkeberangkatan", "keberangkatan", "tahun keberangkatan"],
+    daerah: ["daerah", "daerahasal", "kota", "kotaasal", "kabupaten", "wilayah", "wilayahasal"],
+    negara: ["negara", "country", "kewarganegaraan", "negaratujuan"],
+    tahun_berangkat: ["tahun", "tahunberangkat", "tahunkerangkatan", "tahunkeberangkatan", "keberangkatan", "tahun keberangkatan", "tahunhaji"],
     status: ["status", "statuskeberangkatan", "statuspemberangkatan", "status keberangkatan"],
     kloter: ["kloter", "nomorkloter", "klotergerbang", "nomor kloter"],
     embarkasi: ["embarkasi", "bandara", "embarkasikeberangkatan", "embarkasi keberangkatan"],
     keterangan: ["keterangan", "catatan", "note", "notes", "ket", "informasi"],
   };
+
+  // Urutan kolom saat data diunduh menjadi CSV.
+  const EXPORT_COLUMNS = [
+    ["no", "No"],
+    ["nama", "Nama"],
+    ["kode_porsi", "Kode Porsi"],
+    ["nik", "NIK"],
+    ["jenis_kelamin", "Jenis Kelamin"],
+    ["usia", "Usia"],
+    ["alamat", "Alamat"],
+    ["kecamatan", "Kecamatan"],
+    ["daerah", "Daerah"],
+    ["negara", "Negara"],
+    ["tahun_berangkat", "Tahun Berangkat"],
+    ["status", "Status"],
+    ["kloter", "Kloter"],
+    ["embarkasi", "Embarkasi"],
+    ["keterangan", "Keterangan"],
+  ];
 
   function detectHeader(rows) {
     let best = { index: -1, score: 0, map: {} };
@@ -370,6 +395,8 @@
       usia: Number.isFinite(usia) && usia > 0 ? usia : "",
       alamat: clean(raw.alamat),
       kecamatan: clean(raw.kecamatan),
+      daerah: clean(raw.daerah),
+      negara: clean(raw.negara),
       tahun_berangkat: tahun,
       status,
       kloter: clean(raw.kloter),
@@ -412,6 +439,62 @@
     });
 
     return records;
+  }
+
+  /* --------------------------- Unduh data (CSV) --------------------------- */
+
+  function csvCell(value) {
+    const text = String(value ?? "");
+    return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  }
+
+  function recordsToCsv(records) {
+    const header = EXPORT_COLUMNS.map(([, label]) => csvCell(label)).join(",");
+    const lines = records.map((person, index) =>
+      EXPORT_COLUMNS.map(([field]) => {
+        if (field === "no") return csvCell(person.no ?? index + 1);
+        return csvCell(person[field] ?? "");
+      }).join(",")
+    );
+    return [header, ...lines].join("\r\n");
+  }
+
+  function recordsForDownload() {
+    const query = state.query.trim();
+    const minChars = Number(config.searchMinChars) || 2;
+    return query.length >= minChars ? searchRecords(query) : state.all;
+  }
+
+  function downloadData() {
+    if (!state.all.length) {
+      showToast("Belum ada data yang bisa diunduh.");
+      return;
+    }
+
+    const records = recordsForDownload();
+    if (!records.length) {
+      showToast("Tidak ada data yang cocok untuk diunduh.");
+      return;
+    }
+
+    const csv = `\uFEFF${recordsToCsv(records)}`;
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const now = new Date();
+    const stamp = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+      `${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`,
+    ].join("-");
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `data-jamaah-haji-blitar-${stamp}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast(`${formatNumber(records.length)} data diunduh. Buka file dengan Google Sheets atau Excel.`);
   }
 
   function compareRecords(a, b) {
@@ -577,7 +660,9 @@
     const kloter = normalize(person.kloter);
     const keterangan = normalize(person.keterangan);
     const tahun = normalize(person.tahun_berangkat);
-    const haystack = [name, code, nik, kecamatan, alamat, status, kloter, keterangan, tahun].join(" ");
+    const daerah = normalize(person.daerah);
+    const negara = normalize(person.negara);
+    const haystack = [name, code, nik, kecamatan, alamat, status, kloter, keterangan, tahun, daerah, negara].join(" ");
 
     if (!tokens.every((token) => haystack.includes(token))) return 0;
 
@@ -592,6 +677,8 @@
 
     if (nik && compactQuery && nik.includes(compactQuery)) score += 550;
     if (kecamatan && (kecamatan === query || kecamatan.includes(query))) score += 260;
+    if (daerah && (daerah === query || daerah.includes(query))) score += 210;
+    if (negara && (negara === query || negara.includes(query))) score += 180;
     if (alamat && alamat.includes(query)) score += 150;
 
     return score;
@@ -761,6 +848,8 @@
       ["Jenis kelamin", genderLabel(person.jenis_kelamin)],
       ["Kloter", person.kloter || "Belum ditentukan"],
     ];
+    if (person.daerah) detailItems.push(["Daerah", person.daerah]);
+    if (person.negara) detailItems.push(["Negara", person.negara]);
     if (person.embarkasi) detailItems.push(["Embarkasi", person.embarkasi]);
 
     const detailsHtml = detailItems
@@ -792,7 +881,7 @@
           <span class="avatar" aria-hidden="true">${escapeHtml(initialSource)}</span>
           <div class="person-title">
             <h3 class="person-name" id="${person.id}-name">${highlight(person.nama, tokens)}</h3>
-            <p class="person-meta">${escapeHtml(person.kecamatan || "Kabupaten Blitar")}${person.tahun_berangkat ? ` · ${escapeHtml(person.tahun_berangkat)}` : ""}</p>
+            <p class="person-meta">${escapeHtml(person.kecamatan || person.daerah || "Kabupaten Blitar")}${person.tahun_berangkat ? ` · ${escapeHtml(person.tahun_berangkat)}` : ""}</p>
           </div>
           <span class="badge ${badgeClass}">${escapeHtml(statusLabel(person.status) || "Terdaftar")}</span>
         </div>
@@ -892,6 +981,15 @@
     }
 
     els.clearSearch.hidden = els.input.value.length === 0;
+
+    if (els.downloadData) {
+      els.downloadData.disabled = total === 0;
+      if (els.downloadLabel) {
+        els.downloadLabel.textContent = activeQuery
+          ? `Unduh hasil (${formatNumber(matches.length)})`
+          : `Unduh data (${formatNumber(total)})`;
+      }
+    }
   }
 
   function renderAll() {
@@ -901,6 +999,7 @@
   }
 
   function renderLoading() {
+    if (els.downloadData) els.downloadData.disabled = true;
     els.resultsSummary.textContent = "Memuat data…";
     els.resultsGrid.hidden = true;
     els.resultsGrid.setAttribute("aria-busy", "true");
@@ -1209,6 +1308,11 @@
     });
   }
 
+  function initDownload() {
+    if (!els.downloadData) return;
+    els.downloadData.addEventListener("click", downloadData);
+  }
+
   /* ------------------------------ Pengaturan ------------------------------ */
 
   function fillSettings() {
@@ -1378,6 +1482,7 @@
     initPreferences();
     initSearch();
     initCardActions();
+    initDownload();
     initSettings();
     initRetry();
     renderLoading();

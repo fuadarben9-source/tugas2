@@ -791,7 +791,7 @@ strong { font-weight: 700; }
 
 .results-summary strong { color: var(--green-900); }
 
-.results-actions { display: flex; gap: 0.6rem; flex-shrink: 0; }
+.results-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; flex-shrink: 0; }
 
 .results-grid {
   display: grid;

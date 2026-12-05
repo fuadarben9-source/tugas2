@@ -8,8 +8,9 @@ Alamat website: <https://fuadarben9-source.github.io/tugas2/>
 
 ## Fitur
 
-- Pencarian instan berdasarkan **nama, nomor porsi, NIK, alamat, kecamatan, kloter, status,** dan tahun keberangkatan.
+- Pencarian instan berdasarkan **nama, nomor porsi, NIK, alamat, kecamatan, daerah, negara, kloter, status,** dan tahun keberangkatan.
 - Nomor porsi dapat disalin dengan satu klik.
+- Data yang tampil dapat **diunduh sebagai file CSV** melalui tombol **Unduh data**; file CSV bisa langsung dibuka di Google Sheets atau Excel.
 - NIK ditampilkan dalam bentuk tersamarkan; tombol **Tampilkan** membuka NIK lengkap.
 - Statistik jumlah data, status keberangkatan, kecamatan, rentang tahun, dan **penghitung kunjungan**.
 - Kontrol **ukuran teks** (normal, besar, sangat besar) dan **mode kontras tinggi**.
@@ -17,6 +18,10 @@ Alamat website: <https://fuadarben9-source.github.io/tugas2/>
 - Dapat dipasang di GitHub Pages tanpa proses build.
 
 ## Data contoh
+
+Sumber data aktif saat ini adalah [Spreadsheet Data Jamaah Haji](https://docs.google.com/spreadsheets/d/1AxFiGKk3SxdAv8fdAwKQEcvKqxgbO-QQ_NSv7JlTEvA/edit) yang diatur pada `sheetCsvUrl` di `assets/js/config.js`. Isi Spreadsheet tersebut masih berlabel **DATA CONTOH (FIKTIF)**.
+
+Berkas cadangan:
 
 - `data/jamaah.csv` — 64 baris data fiktif.
 - `assets/js/fallback-data.js` — salinan data yang dipakai saat file CSV tidak dapat diakses (misalnya ketika halaman dibuka lewat `file://`).
@@ -42,6 +47,8 @@ Buat satu sheet dengan **baris pertama berisi nama kolom**. Kolom `nama` wajib a
 | `usia` | 54 | |
 | `alamat` | Jl. Contoh No. 1, RT 02 RW 03 | |
 | `kecamatan` | Srengat | |
+| `daerah` | Blitar | Daerah/kota asal (opsional) |
+| `negara` | Indonesia | Negara asal (opsional) |
 | `tahun_berangkat` | 2027 | |
 | `status` | Berangkat / Menunggu / Tunda | |
 | `kloter` | 12 | |
@@ -82,6 +89,17 @@ Website menerima:
 ### 4. Perbarui data
 
 Setelah Spreadsheet diubah, pengunjung cukup memuat ulang halaman. Data diambil langsung dari Google, jadi tidak perlu mengunggah ulang website.
+
+### 5. Mengunduh data ke Google Spreadsheet
+
+Website ini bersifat **baca saja**: data diambil dari Google Spreadsheet dan tidak mengubah isi Spreadsheet. Untuk menyimpan data yang sedang tampil sebagai Spreadsheet:
+
+1. Klik tombol **Unduh data** di atas daftar hasil. Jika sedang mencari, tombol berubah menjadi **Unduh hasil** dan hanya mengunduh data yang cocok.
+2. File `data-jamaah-haji-blitar-TANGGAL.csv` akan terunduh.
+3. Buka [Google Sheets](https://sheets.google.com), pilih **File → Impor → Unggah**, lalu pilih file CSV tersebut.
+4. Atau buka file CSV dengan Excel, lalu simpan sebagai `.xlsx`.
+
+Untuk **menambah atau mengubah data**, edit langsung Google Spreadsheet sumbernya. Perubahan akan tampil di website setelah halaman dimuat ulang.
 
 > **Peringatan privasi:** Spreadsheet yang dipublikasikan dapat diakses siapa saja. Jangan memublikasikan data pribadi yang sensitif. Pertimbangkan untuk menghapus kolom NIK atau hanya menampilkan data yang memang layak untuk publik.
 

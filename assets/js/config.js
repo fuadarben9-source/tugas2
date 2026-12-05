@@ -11,7 +11,9 @@
 window.HAJI_CONFIG = {
   appName: "Data Jamaah Haji Kabupaten Blitar",
   shortName: "Haji Kab. Blitar",
-  sheetCsvUrl: "",
+  // Sumber data aktif. Data diambil langsung dari Google Spreadsheet ini.
+  // Ganti dengan link Spreadsheet lain bila perlu; pengunjung juga bisa mengganti lewat menu "Pengaturan data".
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/1AxFiGKk3SxdAv8fdAwKQEcvKqxgbO-QQ_NSv7JlTEvA/edit?usp=sharing",
   sheetLabel: "Data Jamaah Haji Kabupaten Blitar",
   sampleDataUrl: "data/jamaah.csv",
 
