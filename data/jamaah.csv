@@ -1,0 +1,65 @@
+﻿no,nama,kode_porsi,nik,jenis_kelamin,usia,alamat,kecamatan,tahun_berangkat,status,kloter,embarkasi,keterangan
+1,Agus Setiawan,1093413261,3505082705630023,L,63,"Dusun Tegalsari, RT 05/RW 04, Desa Kesamben",Kesamben,2026,Berangkat,Kloter 49,Surabaya (SUB),Pendamping lansia
+2,Ahmad Fauzi,3811531562,3505221612670008,L,59,"Dusun Sumberjaya, RT 03/RW 02, Desa Gununggede",Wonotirto,2026,Berangkat,Kloter 49,Surabaya (SUB),Dokumen lengkap
+3,Anisa Rahmawati,1090276161,3505225211730022,P,53,"Dusun Kepuh, RT 06/RW 03, Desa Sumberboto",Wonotirto,2026,Menunggu,,,Rekam biometrik selesai
+4,Arifin,3862830917,3505120312620001,L,64,"Dusun Sumberjaya, RT 01/RW 03, Desa Bendo",Sanankulon,2026,Tunda,,,Pendamping lansia; Menunggu pemulihan kesehatan; Rekam biometrik selesai; Dokumen lengkap
+5,Eko Wahyudi,3288752535,3505062509690025,L,57,"Dusun Krajan, RT 05/RW 04, Desa Kademangan",Kademangan,2026,Berangkat,Kloter 39,Surabaya (SUB),Vaksin meningitis selesai
+6,Hari Purnomo,1057333317,3505181206590005,L,67,"Dusun Sidorejo, RT 01/RW 03, Desa Mangunan",Udanawu,2026,Berangkat,Kloter 34,Surabaya (SUB),Lansia; Vaksin meningitis selesai
+7,Kasdi,3244881819,3505030806700028,L,56,"Dusun Sukorejo, RT 07/RW 03, Desa Ngadirejo",Doko,2026,Berangkat,Kloter 43,Surabaya (SUB),Rekam biometrik selesai
+8,Ma'ruf,1015377158,3505081609700020,L,56,"Dusun Jatirejo, RT 08/RW 02, Desa Pagergunung",Kesamben,2026,Berangkat,Kloter 37,Surabaya (SUB),
+9,Nisa Salsabila,0420390301,3505084303750024,P,51,"Dusun Krajan, RT 08/RW 03, Desa Kesamben",Kesamben,2026,Berangkat,Kloter 41,Surabaya (SUB),Rekam biometrik selesai; Dokumen lengkap
+10,Nur Aisyah,3283086999,3505134302780003,P,48,"Dusun Sidorejo, RT 03/RW 08, Desa Mandesan",Selopuro,2026,Berangkat,Kloter 28,Surabaya (SUB),Rekam biometrik selesai
+11,Purnomo,3660386846,3505190201560011,L,70,"Dusun Mangunrejo, RT 08/RW 08, Desa Ringinrejo",Wates,2026,Berangkat,Kloter 29,Surabaya (SUB),Lansia; Rekam biometrik selesai; Vaksin meningitis selesai
+12,Samsul Hadi,1840104182,3505180204590013,L,67,"Dusun Kepuh, RT 06/RW 05, Desa Mangunan",Udanawu,2026,Berangkat,Kloter 49,Surabaya (SUB),Lansia; Rekam biometrik selesai
+13,Siti Khodijah,3614650538,3505206006790015,P,47,"Dusun Tegalsari, RT 08/RW 02, Desa Beru",Wlingi,2026,Berangkat,Kloter 41,Surabaya (SUB),Dokumen lengkap
+14,Solikhah,1691514011,3505034309620017,P,64,"Dusun Tegalsari, RT 01/RW 01, Desa Ngadirejo",Doko,2026,Menunggu,,,Pendamping lansia; Rekam biometrik selesai; Dokumen lengkap
+15,Sugeng Riyanto,0217500960,3505041703820014,L,44,"Dusun Mangunrejo, RT 07/RW 05, Desa Kotes",Gandusari,2026,Berangkat,Kloter 51,Surabaya (SUB),Rekam biometrik selesai; Vaksin meningitis selesai
+16,Sukirman,2489627400,3505211007800007,L,46,"Dusun Jatirejo, RT 03/RW 06, Desa Rejosari",Wonodadi,2026,Berangkat,Kloter 47,Surabaya (SUB),Rekam biometrik selesai; Vaksin meningitis selesai
+17,Sumiati,2034883918,3505164204680012,P,58,"Dusun Sidorejo, RT 07/RW 03, Desa Pandanarum",Sutojayan,2026,Berangkat,Kloter 50,Surabaya (SUB),Rekam biometrik selesai; Dokumen lengkap
+18,Sutrisno,3478972571,3505062610760026,L,50,"Dusun Sukomulyo, RT 03/RW 02, Desa Panggungduwet",Kademangan,2026,Berangkat,Kloter 37,Surabaya (SUB),Rekam biometrik selesai; Dokumen lengkap
+19,Tukimin,1859139148,3505040906790010,L,47,"Dusun Kepuh, RT 02/RW 01, Desa Gandusari",Gandusari,2026,Tunda,,,Menunggu pemulihan kesehatan; Rekam biometrik selesai
+20,Umi Kulsum,2665646260,3505105606570009,P,69,"Dusun Kepuh, RT 02/RW 03, Desa Sumbersih",Panggungrejo,2026,Berangkat,Kloter 49,Surabaya (SUB),Lansia; Rekam biometrik selesai
+21,Wagini,3476735148,3505096404810006,P,45,"Dusun Sidomulyo, RT 02/RW 08, Desa Bangsri",Nglegok,2026,Berangkat,Kloter 28,Surabaya (SUB),
+22,Waluyo,1071880267,3505211508630004,L,63,"Dusun Ngasem, RT 06/RW 01, Desa Rejosari",Wonodadi,2026,Berangkat,Kloter 34,Surabaya (SUB),Dokumen lengkap
+23,Wati,1410362680,3505215402680019,P,58,"Dusun Mangunrejo, RT 02/RW 02, Desa Kolomayan",Wonodadi,2026,Berangkat,Kloter 36,Surabaya (SUB),Rekam biometrik selesai; Vaksin meningitis selesai; Dokumen lengkap
+24,Widyawati,2448570073,3505166112630002,P,63,"Dusun Gondang, RT 06/RW 01, Desa Pandanarum",Sutojayan,2026,Berangkat,Kloter 44,Surabaya (SUB),
+25,Wulandari,2269328413,3505155210610021,P,65,"Dusun Mangunrejo, RT 08/RW 03, Desa Kauman",Srengat,2026,Berangkat,Kloter 42,Surabaya (SUB),Lansia; Rekam biometrik selesai
+26,Yanti,0299726520,3505115106800027,P,46,"Dusun Sidorejo, RT 07/RW 06, Desa Candirejo",Ponggok,2026,Berangkat,Kloter 42,Surabaya (SUB),Rekam biometrik selesai; Vaksin meningitis selesai
+27,Yudi Kurniawan,3217050274,3505170612610016,L,65,"Dusun Sidorejo, RT 02/RW 06, Desa Bajang",Talun,2026,Berangkat,Kloter 35,Surabaya (SUB),Lansia; Vaksin meningitis selesai
+28,Zainal Abidin,3270963187,3505192411650018,L,61,"Dusun Bendo, RT 08/RW 08, Desa Tulungrejo",Wates,2026,Berangkat,Kloter 34,Surabaya (SUB),Pendamping lansia
+29,Abdullah,1296555297,3505092509780038,L,48,"Dusun Sumberjaya, RT 05/RW 07, Desa Jiwut",Nglegok,2027,Menunggu,,,Rekam biometrik selesai
+30,Bambang Supriyanto,1089632174,3505120110570037,L,69,"Dusun Bendo, RT 01/RW 08, Desa Tuliskriyo",Sanankulon,2027,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai
+31,Diah Kurniawati,1654906764,3505085807820029,P,44,"Dusun Krajan, RT 04/RW 06, Desa Siraman",Kesamben,2027,Menunggu,,,Rekam biometrik selesai
+32,Endang Suprapti,1679528170,3505195309560035,P,70,"Dusun Ngasem, RT 08/RW 01, Desa Wates",Wates,2027,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai; Dokumen lengkap
+33,Firmansyah,1258996717,3505010111560032,L,70,"Dusun Gondang, RT 04/RW 04, Desa Lorejo",Bakung,2027,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai; Dokumen lengkap
+34,Fitri Ningsih,3635321558,3505225911790043,P,47,"Dusun Ngasem, RT 07/RW 03, Desa Tambakrejo",Wonotirto,2027,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai
+35,Handayani,2412804998,3505215008570042,P,69,"Dusun Tambaksari, RT 07/RW 01, Desa Wonodadi",Wonodadi,2027,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai
+36,Khoirul Anwar,3874448829,3505130602620034,L,64,"Dusun Krajan, RT 08/RW 07, Desa Mandesan",Selopuro,2027,Menunggu,,,Vaksin meningitis selesai
+37,Mubarok,1468005561,3505042202660041,L,60,"Dusun Gondang, RT 02/RW 01, Desa Gandusari",Gandusari,2027,Menunggu,,,Pendamping lansia; Rekam biometrik selesai
+38,Muslikhah,3035413642,3505186011700036,P,56,"Dusun Sumberjaya, RT 05/RW 03, Desa Mangunan",Udanawu,2027,Menunggu,,,Rekam biometrik selesai
+39,Puji Rahayu,3257735328,3505136208580044,P,68,"Dusun Sumberjaya, RT 01/RW 05, Desa Selopuro",Selopuro,2027,Menunggu,,,Lansia
+40,Sri Kusuma,2046829370,3505105512850030,P,41,"Dusun Gondang, RT 01/RW 06, Desa Bale Kambang",Panggungrejo,2027,Menunggu,,,
+41,Sri Wahyuni,0422328536,3505115302840040,P,42,"Dusun Ngasem, RT 04/RW 02, Desa Bacem",Ponggok,2027,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai
+42,Sundari,1858848976,3505155203480039,P,78,"Dusun Krajan, RT 06/RW 05, Desa Kauman",Srengat,2027,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai
+43,Suparman,0452391481,3505012312480033,L,78,"Dusun Sumberagung, RT 06/RW 02, Desa Kedungbanteng",Bakung,2027,Menunggu,,,Lansia; Vaksin meningitis selesai
+44,Usman Hakim,1683480890,3505191801850031,L,41,"Dusun Sumberagung, RT 02/RW 01, Desa Tulungrejo",Wates,2027,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai
+45,Abdul Rochim,0841445744,3505100609740048,L,52,"Dusun Sumberagung, RT 03/RW 02, Desa Bale Kambang",Panggungrejo,2028,Menunggu,,,Rekam biometrik selesai
+46,Fatimah,3211114061,3505195704630046,P,63,"Dusun Jatirejo, RT 05/RW 01, Desa Ringinrejo",Wates,2028,Menunggu,,,
+47,Maimunah,3462531027,3505124601690053,P,57,"Dusun Kepuh, RT 02/RW 06, Desa Sanankulon",Sanankulon,2028,Menunggu,,,Dokumen lengkap
+48,Mukhlis Hidayat,2294225424,3505110501520054,L,74,"Dusun Sumberjaya, RT 01/RW 04, Desa Ponggok",Ponggok,2028,Menunggu,,,Lansia
+49,Rina Puspita,2021800986,3505055101680045,P,58,"Dusun Sidomulyo, RT 03/RW 04, Desa Slorok",Garum,2028,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai; Dokumen lengkap
+50,Ririn Wulandari,3610157740,3505085506760049,P,50,"Dusun Mangunrejo, RT 06/RW 07, Desa Kesamben",Kesamben,2028,Menunggu,,,Rekam biometrik selesai
+51,Siti Maryam,2229676290,3505186802680047,P,58,"Dusun Sukorejo, RT 06/RW 01, Desa Bakung",Udanawu,2028,Menunggu,,,Vaksin meningitis selesai
+52,Taufik Hidayat,3487215099,3505012711610051,L,65,"Dusun Ngasem, RT 07/RW 03, Desa Lorejo",Bakung,2028,Menunggu,,,Lansia; Rekam biometrik selesai
+53,Wagiman,3865452845,3505141608760050,L,50,"Dusun Sumberagung, RT 07/RW 01, Desa Selorejo",Selorejo,2028,Menunggu,,,Dokumen lengkap
+54,Wiwik Sundari,2017620315,3505215003720055,P,54,"Dusun Mangunrejo, RT 07/RW 04, Desa Wonodadi",Wonodadi,2028,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai
+55,Yuliana,3486755130,3505214105590052,P,67,"Dusun Kepuh, RT 08/RW 01, Desa Kunir",Wonodadi,2028,Menunggu,,,Lansia
+56,Zulaikha,3855386653,3505046803670056,P,59,"Dusun Krajan, RT 08/RW 08, Desa Gandusari",Gandusari,2028,Menunggu,,,Vaksin meningitis selesai
+57,Dwi Prasetyo,2682653191,3505012308780059,L,48,"Dusun Sumberjaya, RT 07/RW 02, Desa Kedungbanteng",Bakung,2029,Menunggu,,,Vaksin meningitis selesai
+58,Kurniawati,2889724771,3505044211610057,P,65,"Dusun Ngasem, RT 08/RW 06, Desa Soso",Gandusari,2029,Menunggu,,,Lansia
+59,Laillatul Qodriyah,3888147340,3505175108790061,P,47,"Dusun Sidorejo, RT 03/RW 05, Desa Bajang",Talun,2029,Menunggu,,,Rekam biometrik selesai
+60,Muhammad Ridwan,1042082776,3505060704810060,L,45,"Dusun Mangunrejo, RT 02/RW 08, Desa Krisik",Kademangan,2029,Menunggu,,,Dokumen lengkap
+61,Nur Jannah,2477195766,3505055404530058,P,73,"Dusun Tegalsari, RT 03/RW 04, Desa Pojok",Garum,2029,Menunggu,,,Lansia; Rekam biometrik selesai; Vaksin meningitis selesai; Dokumen lengkap
+62,Shodiq,1056561899,3505102611790062,L,47,"Dusun Sidomulyo, RT 04/RW 08, Desa Panggungrejo",Panggungrejo,2029,Menunggu,,,Rekam biometrik selesai; Vaksin meningitis selesai
+63,Kholifah,2054409959,3505194607470063,P,79,"Dusun Mangunrejo, RT 08/RW 01, Desa Tulungrejo",Wates,2030,Menunggu,,,Lansia
+64,Rofiqoh,3029738973,3505136608550064,P,71,"Dusun Jatirejo, RT 03/RW 08, Desa Mandesan",Selopuro,2030,Menunggu,,,Lansia; Rekam biometrik selesai; Dokumen lengkap

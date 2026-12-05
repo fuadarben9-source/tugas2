@@ -1,42 +1,568 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="id" data-textsize="normal" data-contrast="normal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SITTA - Pemesanan Bahan Ajar UT</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Jamaah Haji Kabupaten Blitar — Cari Nama &amp; Nomor Porsi</title>
+  <meta name="description" content="Cari data jamaah haji Kabupaten Blitar dengan nama atau nomor porsi. Tampilan besar dan mudah digunakan untuk lansia, dilengkapi kontak bantuan." />
+  <meta name="theme-color" content="#0b3d2e" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Data Jamaah Haji Kabupaten Blitar" />
+  <meta property="og:description" content="Cari nama atau nomor porsi jamaah haji Kabupaten Blitar. Mudah, cepat, dan ramah lansia." />
+  <meta property="og:locale" content="id_ID" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/fallback-data.js"></script>
+  <script defer src="assets/js/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <h1>📚 SITTA &mdash; Pemesanan Bahan Ajar Universitas Terbuka</h1>
-    <nav>
-      <a href="index.html" class="active">Beranda</a>
-      <a href="stok.html">Stok Bahan Ajar</a>
-      <a href="tracking.html">Tracking DO</a>
-    </nav>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p class="topbar-title">
+          <span class="topbar-emblem" aria-hidden="true">☪</span>
+          Layanan Informasi Haji &amp; Umrah
+        </p>
+        <p class="topbar-place">Kabupaten Blitar, Jawa Timur</p>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="brand" href="#beranda" aria-label="Data Jamaah Haji Kabupaten Blitar — kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M8 40V22L24 9l16 13v18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 40V29a6 6 0 0 1 12 0v11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 15.5 24 8l9 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="4" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Haji Kab. Blitar</strong>
+          <small>Pencarian data jamaah</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#data">Cari Data</a>
+        <a href="#bantuan">Bantuan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="a11y" role="group" aria-label="Pengaturan tampilan">
+        <span class="a11y-label">Ukuran teks</span>
+        <div class="a11y-buttons">
+          <button type="button" class="a11y-btn" id="fontDecrease" aria-label="Perkecil ukuran teks" title="Perkecil teks">A−</button>
+          <button type="button" class="a11y-btn is-active" id="fontReset" aria-label="Kembalikan ukuran teks ke normal" title="Ukuran normal" aria-pressed="true">A</button>
+          <button type="button" class="a11y-btn" id="fontIncrease" aria-label="Perbesar ukuran teks" title="Perbesar teks">A+</button>
+        </div>
+        <button type="button" class="a11y-btn a11y-contrast" id="contrastToggle" aria-pressed="false" title="Aktifkan kontras tinggi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18" />
+            <path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Kontras</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="card">
-      <h2>Selamat datang</h2>
-      <p>Aplikasi sederhana berbasis <strong>Vue.js</strong> untuk mengelola stok bahan ajar di seluruh UT-Daerah
-         dan melacak status pengiriman Delivery Order (DO). Pilih menu di bawah ini untuk memulai.</p>
-    </div>
+  <main id="main">
+    <section class="hero" id="beranda">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Informasi jamaah haji
+          </p>
+          <h1>Cari data jamaah haji Kabupaten Blitar dengan mudah.</h1>
+          <p class="hero-lead">
+            Ketik <strong>nama</strong> atau <strong>nomor porsi</strong>, lalu tekan tombol
+            <strong>Cari</strong>. Hasil muncul otomatis dan bisa dibaca dengan nyaman.
+          </p>
 
-    <div class="menu-cards">
-      <a href="stok.html">
-        <div class="icon">📦</div>
-        <h3>Stok Bahan Ajar</h3>
-        <p>Lihat, filter, urutkan, tambah, dan edit stok bahan ajar di setiap UT-Daerah.</p>
-      </a>
-      <a href="tracking.html">
-        <div class="icon">🚚</div>
-        <h3>Tracking Delivery Order (DO)</h3>
-        <p>Pantau status pengiriman dan buat DO baru dengan nomor otomatis.</p>
-      </a>
-    </div>
+          <form class="search-form" id="searchForm" role="search" novalidate>
+            <label class="search-label" for="searchInput">Cari nama atau nomor porsi</label>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/>
+                </svg>
+              </span>
+              <input
+                id="searchInput"
+                name="q"
+                type="search"
+                placeholder="Contoh: Ahmad Fauzi atau 1093413261"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-describedby="searchHelp searchStatus"
+              />
+              <button type="button" class="clear-btn" id="clearSearch" aria-label="Hapus isi pencarian" hidden>×</button>
+              <button type="submit" class="btn btn-primary search-btn" id="searchButton">Cari</button>
+            </div>
+            <p class="search-help" id="searchHelp">
+              Tidak perlu lengkap. Nama depan saja juga bisa, misalnya <strong>Ahmad</strong>.
+            </p>
+            <span class="sr-only" id="searchStatus" aria-live="polite"></span>
+          </form>
+
+          <div class="examples" aria-label="Contoh pencarian cepat">
+            <span class="examples-label">Coba:</span>
+            <button type="button" class="chip" data-query="Ahmad">Ahmad</button>
+            <button type="button" class="chip" data-query="Siti">Siti</button>
+            <button type="button" class="chip" data-query="1093413261" data-code-example="true">1093413261</button>
+          </div>
+
+          <div class="source-line" id="sourceLine">
+            <span class="status-dot" id="sourceDot" aria-hidden="true"></span>
+            <span id="sourceText">Memuat data…</span>
+            <span class="source-sep" aria-hidden="true">•</span>
+            <span id="lastSync">Mohon tunggu</span>
+          </div>
+        </div>
+
+        <aside class="quick-guide" aria-labelledby="guideTitle">
+          <div class="guide-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="17" y="18" width="30" height="34" rx="3" fill="#10231d" stroke="#e0b84a" stroke-width="2"/>
+              <path d="M17 28h30" stroke="#e0b84a" stroke-width="4"/>
+              <path d="M17 35h30" stroke="#e0b84a" stroke-width="1.5" opacity=".7"/>
+              <path d="M26 18v-4a6 6 0 0 1 12 0v4" stroke="#e0b84a" stroke-width="2"/>
+              <path d="M10 54h44" stroke="#e0b84a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="10" r="1.6" fill="#e0b84a"/>
+            </svg>
+          </div>
+          <p class="guide-kicker">Panduan cepat</p>
+          <h2 id="guideTitle">Tiga langkah saja</h2>
+          <ol class="guide-steps">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <span><strong>Siapkan nama atau nomor porsi</strong><small>Nomor porsi terdiri dari 10 angka.</small></span>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <span><strong>Ketik di kotak pencarian</strong><small>Bisa menggunakan nama depan.</small></span>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <span><strong>Baca hasilnya</strong><small>Cocokkan nama, kecamatan, dan tahun.</small></span>
+            </li>
+          </ol>
+          <a class="guide-help" href="#kontak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" stroke-linejoin="round"/>
+            </svg>
+            Butuh bantuan petugas?
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan data jamaah">
+      <div class="container stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="stat-value" id="statTotal">—</strong>
+            <span class="stat-label">Total data jamaah</span>
+            <span class="stat-note" id="statTotalNote">Sedang dimuat</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon stat-icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="stat-value" id="statVisits">—</strong>
+            <span class="stat-label">Kunjungan website</span>
+            <span class="stat-note" id="statVisitsNote">Menghitung kunjungan</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="stat-value" id="statDistricts">—</strong>
+            <span class="stat-label">Kecamatan</span>
+            <span class="stat-note" id="statDistrictsNote">Tersebar di Kabupaten Blitar</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon stat-icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 15h2M14 15h2"/>
+            </svg>
+          </span>
+          <div>
+            <strong class="stat-value stat-value--range" id="statYears">—</strong>
+            <span class="stat-label">Tahun keberangkatan</span>
+            <span class="stat-note" id="statYearsNote">Rentang data</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="results-section" id="data" aria-labelledby="resultsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Data jamaah</p>
+            <h2 id="resultsTitle">Jelajahi data jamaah</h2>
+            <p class="results-summary" id="resultsSummary" aria-live="polite">Memuat data…</p>
+          </div>
+          <div class="results-actions">
+            <button type="button" class="btn btn-outline" id="resetSearch" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+              Hapus pencarian
+            </button>
+          </div>
+        </div>
+
+        <div class="notice" id="dataNotice" role="status" hidden>
+          <span class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.5 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.5a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          </span>
+          <div class="notice-copy">
+            <strong id="dataNoticeTitle">Spreadsheet belum bisa dimuat.</strong>
+            <p id="dataNoticeText">Sementara ini website menampilkan data contoh.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-small" id="retryData">Coba lagi</button>
+        </div>
+
+        <div class="loading-state" id="loadingState" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Memuat data jamaah…</span>
+        </div>
+
+        <div class="results-grid" id="resultsGrid" aria-busy="true"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/><path d="M8 11h6"/></svg>
+          </span>
+          <h3>Data tidak ditemukan</h3>
+          <p id="emptyMessage">Periksa ejaan nama atau nomor porsi. Coba ketik sebagian nama saja, misalnya nama depan.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="emptyReset">Hapus pencarian</button>
+            <a class="btn btn-outline" href="#kontak">Hubungi petugas</a>
+          </div>
+        </div>
+
+        <div class="load-more-wrap" id="showAllWrap" hidden>
+          <button type="button" class="btn btn-outline btn-large" id="showAllBtn">Tampilkan semua data</button>
+        </div>
+
+        <p class="data-footnote" id="dataFootnote">
+          Data ditampilkan sesuai sumber Spreadsheet. Jika ada perbedaan, hubungi petugas untuk verifikasi.
+        </p>
+      </div>
+    </section>
+
+    <section class="help-section" id="bantuan" aria-labelledby="helpTitle">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <div>
+            <p class="eyebrow">Panduan penggunaan</p>
+            <h2 id="helpTitle">Cara mencari data</h2>
+            <p class="section-lead">Dibuat sederhana agar mudah dipakai siapa saja, termasuk orang tua dan lansia.</p>
+          </div>
+        </div>
+
+        <div class="help-grid">
+          <article class="help-card">
+            <span class="help-number" aria-hidden="true">1</span>
+            <h3>Siapkan nama atau nomor porsi</h3>
+            <p>Nomor porsi terdiri dari <strong>10 angka</strong> dan tercantum pada surat pendaftaran haji atau buku tabungan haji.</p>
+          </article>
+          <article class="help-card">
+            <span class="help-number" aria-hidden="true">2</span>
+            <h3>Ketik di kotak pencarian</h3>
+            <p>Tidak perlu mengetik lengkap. Cukup nama depan, atau beberapa angka terakhir nomor porsi.</p>
+          </article>
+          <article class="help-card">
+            <span class="help-number" aria-hidden="true">3</span>
+            <h3>Cocokkan hasilnya</h3>
+            <p>Periksa nama, kecamatan, dan tahun keberangkatan. Tekan <strong>Salin</strong> untuk menyalin nomor porsi.</p>
+          </article>
+        </div>
+
+        <div class="faq" aria-labelledby="faqTitle">
+          <h3 id="faqTitle">Pertanyaan yang sering diajukan</h3>
+          <details>
+            <summary>Apa itu nomor porsi haji?</summary>
+            <p>Nomor porsi adalah nomor registrasi unik 10 digit yang diberikan setelah calon jamaah melakukan setoran awal biaya haji. Nomor ini menjadi dasar urutan keberangkatan.</p>
+          </details>
+          <details>
+            <summary>Saya lupa nomor porsi. Apakah tetap bisa mencari?</summary>
+            <p>Bisa. Ketik nama lengkap atau nama depan pada kotak pencarian. Jika nama terlalu umum, tambahkan nama belakang atau kecamatan.</p>
+          </details>
+          <details>
+            <summary>Mengapa data saya tidak muncul?</summary>
+            <p>Periksa kembali ejaan nama dan nomor porsi. Jika masih tidak ditemukan, hubungi petugas melalui WhatsApp atau datang langsung ke kantor dengan membawa dokumen pendaftaran.</p>
+          </details>
+          <details>
+            <summary>Apakah data di website ini resmi?</summary>
+            <p>Data dibaca dari Google Spreadsheet yang dikelola admin website. Untuk keputusan resmi, selalu verifikasi ke Kantor Kementerian Agama Kabupaten Blitar. Data contoh pada mode demonstrasi bersifat fiktif.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara memperbarui data?</summary>
+            <p>Admin cukup memperbarui Google Spreadsheet. Setelah halaman dimuat ulang, perubahan akan tampil otomatis di website tanpa mengubah kode.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="kontak" aria-labelledby="contactTitle">
+      <div class="contact-pattern" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow--light">Bantuan &amp; kontak</p>
+          <h2 id="contactTitle">Butuh bantuan? Petugas siap membantu.</h2>
+          <p class="contact-lead">
+            Untuk lansia atau pendamping, silakan hubungi kami atau datang langsung.
+            Sebutkan nama dan nomor porsi agar petugas lebih mudah membantu.
+          </p>
+
+          <div class="contact-actions">
+            <a class="btn btn-whatsapp btn-large" data-contact-link="whatsapp" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.7 11.7 0 0 0 5.4 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4zm-8.4 18.1c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.7 9.9zm5.4-7.3c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+              Chat WhatsApp
+            </a>
+            <a class="btn btn-outline-light btn-large" data-contact-link="phone" href="tel:+62342801221">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+              Telepon kantor
+            </a>
+          </div>
+
+          <div class="office-info">
+            <div class="office-row">
+              <span class="office-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <strong data-contact-text="office">Kantor Kementerian Agama Kabupaten Blitar</strong>
+                <span data-contact-text="address">Jl. Ahmad Yani No. 103, Blitar, Jawa Timur</span>
+                <a class="office-link" data-contact-link="maps" href="#" target="_blank" rel="noopener">Buka di Google Maps →</a>
+              </div>
+            </div>
+            <div class="office-row">
+              <span class="office-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <strong>Jam layanan</strong>
+                <span data-contact-text="hours">Senin–Jumat, 08.00–16.00 WIB</span>
+                <span class="office-note">Silakan datang lebih awal untuk antrean.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cards">
+          <a class="contact-card" data-contact-link="email" href="mailto:kabblitar@kemenag.go.id">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <strong>Email</strong>
+              <span data-contact-text="email">kabblitar@kemenag.go.id</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact-card" data-contact-link="instagram" href="#" target="_blank" rel="noopener">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <strong>Instagram</strong>
+              <span data-contact-text="instagramHandle">@kemenhaj_blitar</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact-card" data-contact-link="facebook" href="#" target="_blank" rel="noopener">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <strong>Facebook</strong>
+              <span data-contact-text="facebookHandle">Kemenag Kab. Blitar</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact-card" data-contact-link="tiktok" href="#" target="_blank" rel="noopener">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a5 5 0 0 1-2.9-2.8h-2.8v11.5a2.6 2.6 0 1 1-2.2-2.6V9.1a5.4 5.4 0 1 0 5 5.4V7.6a7.7 7.7 0 0 0 3.9 1V5.8h-1z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <strong>TikTok</strong>
+              <span data-contact-text="tiktokHandle">@kemenhaj_blitar</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="contact-card" data-contact-link="website" href="#" target="_blank" rel="noopener">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <strong>Website resmi</strong>
+              <span>blitar.kemenag.go.id</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>Tugas Praktik 2 &bull; STSI4209 &bull; Universitas Terbuka</footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 40V22L24 9l16 13v18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 40V29a6 6 0 0 1 12 0v11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>Haji Kab. Blitar</strong><small>Pencarian data jamaah</small></span>
+        </a>
+        <p>Website bantuan pencarian data jamaah haji Kabupaten Blitar. Dirancang dengan teks besar, kontras jelas, dan langkah sederhana.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Tautan cepat</h2>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#data">Cari data</a></li>
+          <li><a href="#bantuan">Panduan</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Sumber data</h2>
+        <p class="footer-source">
+          <span class="status-dot" id="footerSourceDot" aria-hidden="true"></span>
+          <span id="footerSourceText">Memuat…</span>
+        </p>
+        <p class="footer-small" id="footerLastSync">—</p>
+        <button type="button" class="footer-settings" id="openSettings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          Pengaturan data
+        </button>
+      </div>
+
+      <div class="footer-col">
+        <h2>Kontak</h2>
+        <ul class="footer-contact">
+          <li><a data-contact-link="phone" href="tel:+62342801221"><span data-contact-text="phone">0342-801221</span></a></li>
+          <li><a data-contact-link="email" href="mailto:kabblitar@kemenag.go.id"><span data-contact-text="email">kabblitar@kemenag.go.id</span></a></li>
+          <li><a data-contact-link="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp <span data-contact-text="whatsapp">0813-3100-889</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span> Haji Kab. Blitar. Dibuat untuk Tugas 2 Pemrograman Berbasis Web.</p>
+      <p class="footer-disclaimer">
+        Bukan situs resmi Kementerian Agama. Data contoh bersifat fiktif. Untuk data resmi, verifikasi ke
+        <a href="#kontak">Kantor Kementerian Agama Kabupaten Blitar</a>.
+      </p>
+      <a class="footer-github" href="https://github.com/fuadarben9-source/tugas2" target="_blank" rel="noopener">Lihat repositori GitHub</a>
+    </div>
+  </footer>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h2 id="settingsTitle">Pengaturan sumber data</h2>
+      </div>
+      <button type="button" class="dialog-close" id="closeSettings" aria-label="Tutup pengaturan">×</button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="current-source" id="currentSourceBox">
+        <span class="status-dot" id="dialogSourceDot" aria-hidden="true"></span>
+        <div>
+          <strong id="dialogSourceTitle">Memuat…</strong>
+          <span id="dialogSourceDetail">—</span>
+        </div>
+      </div>
+
+      <label class="field-label" for="sheetUrlInput">Link Google Spreadsheet</label>
+      <input
+        class="text-input"
+        id="sheetUrlInput"
+        type="text"
+        inputmode="url"
+        placeholder="Tempel link Spreadsheet atau link CSV yang sudah dipublikasikan"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <p class="field-hint">
+        Bisa berupa link <strong>edit</strong> biasa, link <strong>publikasikan ke web</strong>, atau ID Spreadsheet.
+        Website akan mengubahnya menjadi sumber CSV secara otomatis.
+      </p>
+
+      <div class="settings-actions">
+        <button type="button" class="btn btn-primary" id="connectSheet">Hubungkan &amp; muat data</button>
+        <button type="button" class="btn btn-outline" id="resetSheet">Gunakan data contoh</button>
+      </div>
+      <p class="settings-status" id="settingsStatus" role="status"></p>
+
+      <details class="settings-help">
+        <summary>Panduan menyiapkan Spreadsheet</summary>
+        <ol>
+          <li>Buka Google Spreadsheet, lalu pastikan <strong>baris pertama berisi nama kolom</strong>.</li>
+          <li>Klik <strong>File → Bagikan → Publikasikan ke web</strong>.</li>
+          <li>Pilih sheet data, format <strong>Comma-separated values (.csv)</strong>, lalu klik <strong>Publikasikan</strong>.</li>
+          <li>Salin tautan, tempel di kolom di atas, lalu klik <strong>Hubungkan &amp; muat data</strong>.</li>
+        </ol>
+        <p>Kolom yang dikenali: <code>nama</code>, <code>kode_porsi</code>, <code>nik</code>, <code>alamat</code>, <code>kecamatan</code>, <code>tahun_berangkat</code>, <code>status</code>, <code>kloter</code>, <code>jenis_kelamin</code>, <code>usia</code>, <code>embarkasi</code>, <code>keterangan</code>.</p>
+        <p>Jika memakai link <strong>edit</strong> biasa, bagikan Spreadsheet dengan opsi <strong>Siapa saja yang memiliki link — Pelihat</strong>. Data spreadsheet harus dapat diakses publik (hanya baca). Jangan menaruh data pribadi sensitif tanpa izin.</p>
+      </details>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <div class="container">
+        <h2>JavaScript diperlukan</h2>
+        <p>Aktifkan JavaScript untuk mencari data. Anda juga dapat menghubungi petugas di nomor <strong>0342-801221</strong> atau WhatsApp <strong>0813-3100-889</strong>.</p>
+      </div>
+    </div>
+  </noscript>
 </body>
 </html>
